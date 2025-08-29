@@ -89,7 +89,7 @@ export default function ExpenseTracker() {
   }, [expenses]);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-gray-100 to-gray-200 text-gray-900 p-8">
+    <div className="min-h-screen w-full text-gray-900 p-8">
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Header */}
         <header className="flex items-center justify-between">
@@ -105,7 +105,7 @@ export default function ExpenseTracker() {
         </header>
 
         {/* Add Expense Form */}
-        <section className="bg-white rounded-2xl shadow-lg p-6 grid md:grid-cols-5 gap-4">
+        <section className="card-glass p-6 grid md:grid-cols-5 gap-4">
           <input
             className="border rounded-lg px-3 py-2 md:col-span-2 focus:ring-2 focus:ring-indigo-400 outline-none"
             placeholder="Description (e.g., Coffee)"
@@ -147,7 +147,7 @@ export default function ExpenseTracker() {
         </section>
 
         {/* Filters */}
-        <section className="bg-white rounded-2xl shadow-lg p-6 grid md:grid-cols-4 gap-4">
+        <section className="card-glass p-6 grid md:grid-cols-4 gap-4">
           <input
             className="border rounded-lg px-3 py-2 md:col-span-2 focus:ring-2 focus:ring-indigo-400 outline-none"
             placeholder="Search description..."
@@ -197,7 +197,7 @@ export default function ExpenseTracker() {
 
         {/* Stats */}
         {showStats && (
-          <section className="bg-white rounded-2xl shadow-lg p-6">
+          <section className="card-glass p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold">📊 Statistics</h2>
               <span className="text-sm text-gray-500">
@@ -234,14 +234,14 @@ export default function ExpenseTracker() {
         )}
 
         {/* Expense List */}
-        <section className="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <section className="card-glass overflow-hidden">
           <div className="p-4 border-b flex items-center justify-between">
             <h2 className="font-semibold">📜 Expenses</h2>
             {visibleExpenses.length === 0 && (
               <span className="text-sm text-gray-500">Nothing to show</span>
             )}
           </div>
-          <ul className="divide-y">
+          <ul className="divide-y max-h-96 overflow-y-auto">
             {visibleExpenses.map((e) => (
               <li
                 key={e.id}
